@@ -14,7 +14,15 @@ function Studio() {
     const generator = new PMREMGenerator(gl);
     const target = generator.fromScene(new RoomEnvironment(), 0.04);
     scene.environment = target.texture;
-    return () => { scene.environment = null; target.dispose(); generator.dispose(); };
+    scene.environmentIntensity = 1.15;
+    gl.toneMappingExposure = 1.1;
+    return () => {
+      scene.environment = null;
+      scene.environmentIntensity = 1;
+      gl.toneMappingExposure = 1;
+      target.dispose();
+      generator.dispose();
+    };
   }, [gl, scene]);
   return null;
 }
@@ -34,9 +42,10 @@ export default function ExploreCanvas(props: ComponentProps<typeof ExplodedScene
     <Guard>
       <Canvas dpr={[1, 2]} camera={{ fov: 30 }} aria-label="Exploded view road bike" fallback={<Fallback />}>
         <Studio />
-        <hemisphereLight args={['#ffffff', '#38404c', 0.8]} />
-        <directionalLight position={[3, 3, 2]} intensity={2.5} />
-        <directionalLight position={[-3, 2, -2]} intensity={1.5} />
+        <hemisphereLight args={['#ffffff', '#38404c', 0.5]} />
+        <directionalLight position={[3, 3, 2]} intensity={3.4} />
+        <directionalLight position={[-3, 2, -2]} intensity={2.2} color="#cfe0ff" />
+        <directionalLight position={[0.5, 4, -3]} intensity={1.2} />
         <Suspense fallback={null}><ExplodedScene {...props} /></Suspense>
         <OrbitControls ref={controls} target={TARGET} enableZoom={false} enablePan={false} maxPolarAngle={Math.PI / 1.9} />
         <Fit controls={controls} />
