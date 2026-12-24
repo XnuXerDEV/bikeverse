@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@theme {
+  --color-asphalt: #101317;
+  --color-panel: #1a1f26;
+  --color-line: #2b323c;
+  --color-chalk: #eef1f4;
+  --color-mute: #9aa4b1;
+  --color-lime: #c6f432;
+  --font-sans: "Saira", system-ui, sans-serif;
+}
+body { @apply bg-asphalt text-chalk font-sans antialiased; }
+:focus-visible { outline: 2px solid var(--color-lime); outline-offset: 3px; }
+.stage { background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px), radial-gradient(ellipse at 50% 55%, #343d49, transparent 70%); background-size: 48px 48px, 48px 48px, 100% 100%; }
+.stage canvas { touch-action: pan-y !important; }
+.wide { font-stretch: 115%; }
+@utility btn { @apply inline-flex min-h-11 items-center justify-center px-5 font-semibold transition-colors; }
+.btn-primary { @apply btn bg-lime text-asphalt hover:bg-chalk; }
+.btn-ghost { @apply btn border border-line hover:border-lime; }
+@keyframes rise { from { opacity: 0; translate: 0 14px; } }
+.rise { animation: rise .45s .1s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
