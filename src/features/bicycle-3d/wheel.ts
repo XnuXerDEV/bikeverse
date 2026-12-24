@@ -30,12 +30,13 @@ export const WHEEL_SPECS: Record<'front' | 'rear', WheelSpec> = {
 };
 
 function shapeSpoke(): Shape {
-  const r0 = 0.075;
+  const r0 = 0.02;
   const r1 = 0.672;
+  // Jarum sampai ~70% radius, lalu melebar tajam jadi bilah di rim.
   const halfAt = (r: number) => {
     const t = Math.min(1, Math.max(0, (r - r0) / (r1 - r0)));
-    const s = t * t * (3 - 2 * t);
-    return 0.05 + 0.28 * Math.pow(s, 0.85);
+    const s = Math.pow(t, 3.4);
+    return 0.011 + 0.44 * s;
   };
   // Sisi kiri dari hub ke rim.
   const left: [number, number][] = [];
