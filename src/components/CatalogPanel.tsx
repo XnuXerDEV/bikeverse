@@ -21,7 +21,7 @@ export default function CatalogPanel({ partId, side, onClose }: { partId: string
     <aside
       aria-live="polite"
       inert={!open}
-      className={`absolute inset-x-3 bottom-3 z-10 h-[46dvh] overflow-y-auto border border-line bg-panel/95 p-5 transition-[translate,opacity,visibility] duration-500 ease-out motion-reduce:transition-none lg:top-28 lg:bottom-20 lg:h-auto lg:w-[min(22rem,30vw)] ${place} ${open ? 'visible translate-x-0 translate-y-0 opacity-100' : `invisible translate-y-full opacity-0 lg:translate-y-0 ${hidden}`}`}
+      className={`absolute inset-x-3 bottom-3 z-10 h-[46dvh] overflow-y-auto border border-line bg-panel/95 p-5 transition-[translate,opacity,visibility] duration-500 ease-out motion-reduce:transition-none lg:top-24 lg:bottom-20 lg:h-auto lg:w-[min(22rem,30vw)] ${place} ${open ? 'visible translate-x-0 translate-y-0 opacity-100' : `invisible translate-y-full opacity-0 lg:translate-y-0 ${hidden}`}`}
     >
       {part && (
         <div key={part.id} className="rise">

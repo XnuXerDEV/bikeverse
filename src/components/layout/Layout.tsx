@@ -3,7 +3,6 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { useAuth } from '../../features/auth/AuthProvider';
 import { useCart } from '../../features/cart/CartProvider';
 import { CartIcon } from '../ui/icons';
-import { useExploreBar } from './explore-bar';
 
 const nav = [
   ['/', 'Beranda'],
@@ -14,7 +13,6 @@ export default function Layout() {
   const { pathname, hash } = useLocation();
   const { user, logout } = useAuth();
   const { count } = useCart();
-  const exploring = useExploreBar();
 
   // Halaman baru selalu mulai dari atas; tautan dengan # (mis. /#explore) ditangani Home.
   useEffect(() => {
@@ -79,14 +77,6 @@ export default function Layout() {
               </>
             )}
           </div>
-        </div>
-        <div
-          aria-hidden={!exploring}
-          className={`absolute inset-x-0 top-full border-b border-line bg-asphalt/95 px-5 py-2 text-center backdrop-blur transition duration-300 md:px-10 ${
-            exploring ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-1 opacity-0'
-          }`}
-        >
-          <p className="text-sm font-semibold text-mute">Pilih Komponen</p>
         </div>
       </header>
       <main className="flex-1">

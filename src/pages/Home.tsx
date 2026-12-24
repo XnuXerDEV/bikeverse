@@ -4,7 +4,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { bicycleParts } from '../data/bicycle-parts';
 import CatalogPanel, { type Side } from '../components/CatalogPanel';
-import { setExploreBar } from '../components/layout/explore-bar';
 import { useTitle } from '../hooks/useTitle';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -51,14 +50,8 @@ export default function Home() {
     return () => window.removeEventListener('keydown', close);
   }, []);
 
-  // Bar "Pilih Komponen" di bawah navbar tampil saat sepeda sudah terpisah.
-  useEffect(() => {
-    setExploreBar(exploring);
-  }, [exploring]);
-
-  useEffect(() => () => setExploreBar(false), []);
-
   const choose = (id: string, clientX: number) => { setSide(clientX < window.innerWidth / 2 ? 'right' : 'left'); setSelected(id); };
+  const headingOpen = exploring && !selected;
 
   return (
     <section ref={track} className="h-[400vh]">
@@ -79,11 +72,34 @@ export default function Home() {
           <p className="mt-4 text-mute">Sudah punya akun? <Link to="/login" className="text-chalk underline">Masuk</Link></p>
         </div>
 
-        <p className={`pointer-events-none absolute inset-x-0 top-40 text-center text-mute transition-opacity duration-500 md:top-28 ${exploring && !selected ? 'opacity-100' : 'opacity-0'}`}>Klik bagian sepeda untuk melihat katalognya.</p>
+        {/* Judul bagian explore, terpisah di bawah navbar. */}
+        <div
+          aria-hidden={!headingOpen}
+          className={`explore-head ${headingOpen ? 'open' : ''} pointer-events-none absolute inset-x-0 top-[132px] z-10 px-5 md:top-[85px] md:px-10`}
+        >
+          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-8">
+            <div>
+              <p className="item delay-1 flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-lime uppercase">
+                <span className="slash flex gap-1" aria-hidden="true">
+                  <i className="h-2.5 w-1 -skew-x-[20deg] bg-lime" />
+                  <i className="h-2.5 w-1 -skew-x-[20deg] bg-lime" />
+                  <i className="h-2.5 w-1 -skew-x-[20deg] bg-lime" />
+                </span>
+                Road Bike Aero
+              </p>
+              <h2 className="wide item delay-2 mt-2 text-3xl leading-none font-extrabold tracking-tight uppercase md:text-5xl">
+                Pilih <span className="text-lime">Komponen.</span>
+              </h2>
+            </div>
+            <p className="item delay-3 max-w-xs text-sm text-mute md:pb-1 md:text-right">
+              Klik komponen pada sepeda untuk melihat pilihan spare part-nya.
+            </p>
+          </div>
+        </div>
 
         {/* Tidak terlihat; hanya muncul saat dinavigasi dengan keyboard. */}
         {exploring && (
-          <div className="absolute top-40 left-5 z-20 md:top-28">
+          <div className="absolute top-52 left-5 z-20 md:top-44">
             {bicycleParts.map((p) => <button key={p.id} className="sr-only focus:not-sr-only" onClick={() => choose(p.id, 0)}>{p.name}</button>)}
           </div>
         )}
