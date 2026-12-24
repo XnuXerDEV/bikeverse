@@ -4,8 +4,8 @@ import {
   ExtrudeGeometry,
   Group,
   Mesh,
-  MeshPhysicalMaterial,
   MeshStandardMaterial,
+  RepeatWrapping,
   RingGeometry,
   Shape,
   SRGBColorSpace,
@@ -30,13 +30,13 @@ export const WHEEL_SPECS: Record<'front' | 'rear', WheelSpec> = {
 };
 
 function shapeSpoke(): Shape {
-  const r0 = 0.02;
-  const r1 = 0.672;
-  // Jarum sampai ~70% radius, lalu melebar tajam jadi bilah di rim.
+  const r0 = 0.055;
+  const r1 = 0.64;
+  // Lebar dari hub, melebar halus ke rim (gaya velg 3-palar SUPER TEAM).
   const halfAt = (r: number) => {
     const t = Math.min(1, Math.max(0, (r - r0) / (r1 - r0)));
-    const s = Math.pow(t, 3.4);
-    return 0.011 + 0.44 * s;
+    const s = t * t * (3 - 2 * t);
+    return 0.055 + 0.175 * Math.pow(s, 0.72);
   };
   // Sisi kiri dari hub ke rim.
   const left: [number, number][] = [];
@@ -63,23 +63,24 @@ function shapeSpoke(): Shape {
   return shape;
 }
 
-function rimDecalTexture(anisotropy: number): CanvasTexture {
+/** Tulisan BIKEVERSE merah, dua kali, melengkung di pita muka rim. */
+function faceDecalTexture(anisotropy: number): CanvasTexture {
   const size = 1024;
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = size;
   const ctx = canvas.getContext('2d')!;
   ctx.clearRect(0, 0, size, size);
-  ctx.fillStyle = '#f5f7f9';
-  ctx.font = 'italic 900 116px "Arial Black", "Arial Bold", Arial, sans-serif';
+  ctx.fillStyle = '#e10600';
+  ctx.font = 'italic 900 92px "Arial Black", Impact, Arial, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   const text = 'BIKEVERSE';
   const letters = [...text];
-  const gap = 4;
+  const gap = 6;
   const widths = letters.map((ch) => ctx.measureText(ch).width);
   const total = widths.reduce((a, b) => a + b, 0) + gap * (letters.length - 1);
-  // Pita annulus rim memetakan radius 0.646..0.924 ke radius kanvas 358..511 px.
-  const radius = 434;
+  // Pita muka rim memetakan radius 0.70..0.90 ke radius kanvas 388..498 px.
+  const radius = 443;
   for (let rep = 0; rep < 2; rep++) {
     let cursor = -total / 2;
     const centerAngle = -Math.PI / 2 + rep * Math.PI;
@@ -96,6 +97,38 @@ function rimDecalTexture(anisotropy: number): CanvasTexture {
   const texture = new CanvasTexture(canvas);
   texture.colorSpace = SRGBColorSpace;
   texture.anisotropy = anisotropy;
+  return texture;
+}
+
+/** Anyaman karbon twill 2/2 halus, warnanya disamakan dengan frame (`tripo_part_3`). */
+function carbonWeaveTexture(): CanvasTexture {
+  const size = 256;
+  const cell = 4;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d')!;
+  const cols = size / cell;
+  const light = '#3b414b';
+  const dark = '#252a32';
+  for (let y = 0; y < cols; y++) {
+    for (let x = 0; x < cols; x++) {
+      ctx.fillStyle = (x + y) % 4 < 2 ? dark : light;
+      ctx.fillRect(x * cell, y * cell, cell, cell);
+    }
+  }
+  // Garis serat halus supaya anyaman tidak terlihat polos.
+  ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+  ctx.lineWidth = 1;
+  for (let i = 0; i < size; i += cell) {
+    ctx.beginPath();
+    ctx.moveTo(i, 0);
+    ctx.lineTo(i + size, size);
+    ctx.stroke();
+  }
+  const texture = new CanvasTexture(canvas);
+  texture.wrapS = texture.wrapT = RepeatWrapping;
+  texture.repeat.set(6, 6);
+  texture.colorSpace = SRGBColorSpace;
   return texture;
 }
 
@@ -127,13 +160,13 @@ export function createThreeSpokeWheel(
     metalness: 0,
     envMapIntensity: 0.55,
   });
-  const carbonMaterial = new MeshPhysicalMaterial({
-    color: '#353b45',
-    roughness: 0.24,
-    metalness: 0.5,
-    clearcoat: 1,
-    clearcoatRoughness: 0.15,
-    envMapIntensity: 2.6,
+  // Satin karbon, warna & finish disamakan dengan frame/fork (PART_TUNING).
+  const carbonMaterial = new MeshStandardMaterial({
+    map: carbonWeaveTexture(),
+    color: '#ffffff',
+    roughness: 0.6,
+    metalness: 0.4,
+    envMapIntensity: 1.8,
   });
   const hubMaterial = new MeshStandardMaterial({
     color: '#16181c',
@@ -146,15 +179,15 @@ export function createThreeSpokeWheel(
   const tire = mesh(new TorusGeometry(0.943, 0.057, 20, 128).rotateY(Math.PI / 2).scale(0.2, 1, 1), tireMaterial);
   body.add(tire);
 
-  // Rim karbon profil dalam (deep section).
-  const rimOuter = mesh(new CylinderGeometry(0.925, 0.925, 0.032, 96, 1, true).rotateZ(Math.PI / 2), carbonMaterial);
-  const rimInner = mesh(new CylinderGeometry(0.64, 0.64, 0.032, 96, 1, true).rotateZ(Math.PI / 2), carbonMaterial);
-  const rimLipOuter = mesh(new TorusGeometry(0.925, 0.006, 10, 128).rotateY(Math.PI / 2), carbonMaterial);
-  const rimLipInner = mesh(new TorusGeometry(0.64, 0.004, 8, 96).rotateY(Math.PI / 2), carbonMaterial);
-  const faceRight = mesh(new RingGeometry(0.64, 0.927, 96).rotateY(Math.PI / 2), carbonMaterial);
-  faceRight.position.x = 0.0162;
-  const faceLeft = mesh(new RingGeometry(0.64, 0.927, 96).rotateY(-Math.PI / 2), carbonMaterial);
-  faceLeft.position.x = -0.0162;
+  // Rim karbon deep-section: dinding luar (sidewall), dinding dalam, bibir, dan muka.
+  const rimOuter = mesh(new CylinderGeometry(0.9, 0.9, 0.05, 96, 1, true).rotateZ(Math.PI / 2), carbonMaterial);
+  const rimInner = mesh(new CylinderGeometry(0.64, 0.64, 0.05, 96, 1, true).rotateZ(Math.PI / 2), carbonMaterial);
+  const rimLipOuter = mesh(new TorusGeometry(0.9, 0.008, 10, 128).rotateY(Math.PI / 2), carbonMaterial);
+  const rimLipInner = mesh(new TorusGeometry(0.64, 0.005, 8, 96).rotateY(Math.PI / 2), carbonMaterial);
+  const faceRight = mesh(new RingGeometry(0.64, 0.902, 96).rotateY(Math.PI / 2), carbonMaterial);
+  faceRight.position.x = 0.0252;
+  const faceLeft = mesh(new RingGeometry(0.64, 0.902, 96).rotateY(-Math.PI / 2), carbonMaterial);
+  faceLeft.position.x = -0.0252;
   body.add(rimOuter, rimInner, rimLipOuter, rimLipInner, faceRight, faceLeft);
 
   // Tiga palar lebar, diputar tiap 120 derajat mengelilingi sumbu x.
@@ -173,13 +206,13 @@ export function createThreeSpokeWheel(
     body.add(mesh(geometry, carbonMaterial));
   }
 
-  // Tulisan BIKEVERSE putih di kedua sisi rim.
-  const decalTexture = rimDecalTexture(anisotropy);
+  // Tulisan BIKEVERSE merah di kedua muka rim.
+  const decalTexture = faceDecalTexture(anisotropy);
   const decalMaterial = new MeshStandardMaterial({
     map: decalTexture,
     transparent: true,
-    alphaTest: 0.25,
-    roughness: 0.5,
+    alphaTest: 0.2,
+    roughness: 0.45,
     metalness: 0,
     color: '#ffffff',
     depthWrite: false,
@@ -187,10 +220,10 @@ export function createThreeSpokeWheel(
     polygonOffsetFactor: -2,
     polygonOffsetUnits: -2,
   });
-  const decalRight = mesh(new RingGeometry(0.646, 0.924, 128).rotateY(Math.PI / 2), decalMaterial);
-  decalRight.position.x = 0.017;
-  const decalLeft = mesh(new RingGeometry(0.646, 0.924, 128).rotateY(-Math.PI / 2), decalMaterial);
-  decalLeft.position.x = -0.017;
+  const decalRight = mesh(new RingGeometry(0.7, 0.9, 160).rotateY(Math.PI / 2), decalMaterial);
+  decalRight.position.x = 0.026;
+  const decalLeft = mesh(new RingGeometry(0.7, 0.9, 160).rotateY(-Math.PI / 2), decalMaterial);
+  decalLeft.position.x = -0.026;
   body.add(decalRight, decalLeft);
 
   // Hub di luar grup ter-skala supaya penampangnya tetap bulat dan ujungnya menyentuh dropout.
