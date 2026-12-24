@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
-import { MathUtils, Mesh, MeshStandardMaterial, type Group, type Object3D } from 'three';
+import { Box3, MathUtils, Mesh, MeshStandardMaterial, Vector3, type Group, type Object3D, type PerspectiveCamera } from 'three';
 import { bicycleParts } from '../../data/bicycle-parts';
 import { URL, TARGET } from './BicycleViewer';
+import { bikeLayout } from './layout';
 
 type Props = { progress: React.RefObject<number>; selected: string | null; onSelect: (id: string, clientX: number) => void; side: 'left' | 'right' };
 
@@ -20,18 +21,22 @@ export default function ExplodedScene({ progress, selected, onSelect, side }: Pr
   const [hovered, setHovered] = useState<string | null>(null);
   const root = useRef<Group>(null);
   const current = useRef(0);
-  const pose = useRef({ scale: 1, y: 0, z: 0, ready: false });
+  const pose = useRef({ scale: 1, offsetX: 0, offsetY: 0, ready: false });
+  const lastView = useRef({ dx: 0, dy: 0, width: 0, height: 0 });
   const { width, height } = useThree((s) => s.size);
+  const camera = useThree((s) => s.camera) as PerspectiveCamera;
 
   // Salinan sendiri supaya highlight dan posisi tidak mengubah model di beranda.
-  const { model, nodes } = useMemo(() => {
+  const { model, nodes, center } = useMemo(() => {
     const model = scene.clone(true);
     model.traverse((o) => { if (o instanceof Mesh) o.material = (o.material as MeshStandardMaterial).clone(); });
+    // Titik tengah kotak pembatas model menjadi poros rotasi, bukan titik asal GLB.
+    const center = new Box3().setFromObject(model).getCenter(new Vector3());
     const nodes = bicycleParts.flatMap((p) => p.meshNames.map((name) => {
       const node = model.getObjectByName(name)!;
       return { id: p.id, node, base: node.position.clone(), size: node.scale.clone(), offset: p.offset };
     }));
-    return { model, nodes };
+    return { model, nodes, center };
   }, [scene]);
 
   useEffect(() => {
@@ -66,21 +71,27 @@ export default function ExplodedScene({ progress, selected, onSelect, side }: Pr
     const visibleH = 0.536 * Math.max(1.7, 1.15 / (0.536 * aspect));
     const visibleW = visibleH * aspect;
     const wide = width >= 1024;
-    // Geser dari posisi beranda ke tengah secara bertahap mengikuti scroll.
     const intro = MathUtils.smoothstep(current.current, 0, 0.35);
-    let scale = MathUtils.lerp(wide ? 0.8 : 0.95, Math.min(1, visibleW / 2, visibleH / 1.35), intro);
-    let shift = wide ? 0 : visibleH * 0.17 * (1 - intro);
-    let z = wide ? -visibleW * 0.2 * (1 - intro) : 0;
-    // Saat katalog terbuka, sepeda menyingkir agar komponen yang dipilih tidak tertutup.
-    if (selected) {
-      if (wide) { scale *= 0.72; z = (side === 'right' ? 1 : -1) * visibleW * 0.13; }
-      else { scale *= 0.9; shift = visibleH * 0.24; }
-    }
+    const baseScale = MathUtils.lerp(wide ? 0.8 : 0.95, Math.min(1, visibleW / 2, visibleH / 1.35), intro);
+    // Penempatan sepeda di layar memakai view offset kamera (bukan menggeser posisinya),
+    // supaya poros orbit tetap tepat di tengah sepeda saat diputar.
+    const { scale, offsetX, offsetY } = bikeLayout(baseScale, wide, intro, selected ? side : null);
     const p = pose.current;
     const ease = (from: number, to: number) => (reduced || !p.ready ? to : MathUtils.damp(from, to, 6, delta));
-    p.scale = ease(p.scale, scale); p.y = ease(p.y, TARGET.y * (1 - scale) + shift); p.z = ease(p.z, z); p.ready = true;
+    p.scale = ease(p.scale, scale);
+    p.offsetX = ease(p.offsetX, offsetX);
+    p.offsetY = ease(p.offsetY, offsetY);
+    p.ready = true;
     root.current!.scale.setScalar(p.scale);
-    root.current!.position.set(0, p.y, p.z);
+
+    const dx = -p.offsetX * width;
+    const dy = -p.offsetY * height;
+    const view = lastView.current;
+    if (view.dx !== dx || view.dy !== dy || view.width !== width || view.height !== height) {
+      if (dx !== 0 || dy !== 0) camera.setViewOffset(width, height, dx, dy, width, height);
+      else camera.clearViewOffset();
+      lastView.current = { dx, dy, width, height };
+    }
   });
 
   const hover = (e: ThreeEvent<PointerEvent>, on: boolean) => {
@@ -92,10 +103,13 @@ export default function ExplodedScene({ progress, selected, onSelect, side }: Pr
 
   return (
     <group ref={root}>
-      <primitive object={model}
-        onClick={(e: ThreeEvent<MouseEvent>) => { e.stopPropagation(); const id = partOf(e.object); if (id && e.delta < 6 && current.current > 0.6) onSelect(id, e.nativeEvent.clientX); }}
-        onPointerOver={(e: ThreeEvent<PointerEvent>) => hover(e, true)}
-        onPointerOut={(e: ThreeEvent<PointerEvent>) => hover(e, false)} />
+      {/* Model dipusatkan ke TARGET supaya poros rotasi (target OrbitControls) tepat di tengah sepeda. */}
+      <group position={[TARGET.x - center.x, TARGET.y - center.y, TARGET.z - center.z]}>
+        <primitive object={model}
+          onClick={(e: ThreeEvent<MouseEvent>) => { e.stopPropagation(); const id = partOf(e.object); if (id && e.delta < 6 && current.current > 0.6) onSelect(id, e.nativeEvent.clientX); }}
+          onPointerOver={(e: ThreeEvent<PointerEvent>) => hover(e, true)}
+          onPointerOut={(e: ThreeEvent<PointerEvent>) => hover(e, false)} />
+      </group>
     </group>
   );
 }

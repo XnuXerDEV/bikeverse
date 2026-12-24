@@ -22,7 +22,7 @@ React 19, TypeScript, Vite, Tailwind 4, React Router, React Three Fiber, Drei, G
 Tes: Vitest + jsdom + Testing Library + jest-dom + user-event.
 
 - `src/pages/Home.tsx` — hero + exploded view saat scroll (satu section 400vh); 3D jangan diubah tanpa perlu
-- `src/features/bicycle-3d/` — canvas, animasi, fallback WebGL
+- `src/features/bicycle-3d/` — `ExploreCanvas` (kamera, OrbitControls, zoom), `ExplodedScene` (animasi pisah, highlight, poros rotasi di titik tengah sepeda), `layout.ts` (penempatan sepeda di layar lewat view offset kamera + tes `layout.test.ts`), `BicycleViewer.tsx` (`TARGET`, `Fit`, fallback WebGL, loading)
 - `src/components/CatalogPanel.tsx` — katalog part yang diklik; tiap produk (gambar, nama) menaut ke detail, ada tautan "Lihat spare part <komponen>" ke `/marketplace?part=<partId>`
 - `src/components/layout/Layout.tsx` — header (nav, ikon keranjang + badge jumlah, Masuk/Daftar atau nama + Keluar), footer kredit COREVIS, scroll-to-top saat pindah halaman (kecuali URL dengan `#`)
 - `src/components/RequireAuth.tsx` — guard `/checkout`; tamu dialihkan ke `/login` dengan `state.from` (jalur asal) lalu kembali setelah login/daftar
@@ -56,7 +56,7 @@ Tes: Vitest + jsdom + Testing Library + jest-dom + user-event.
 - Gambar produk dibuat dengan merender mesh asli dari `bicycle.glb` (bukan gambar stok/AI).
 
 ## Status
-Selesai: fondasi, hero, exploded view, katalog per part, marketplace (pencarian, kategori, komponen, harga, urut), detail produk (galeri, spesifikasi, stok, produk terkait, 404 produk), keranjang (persist, ubah jumlah, hapus, ongkir), register/login/logout lokal, checkout tervalidasi + guard login, halaman sukses pesanan, halaman 404, tes otomatis (65 tes) dan build hijau. Sudah dicek manual di Chrome: alur marketplace → detail → keranjang → login/daftar → checkout → sukses, redirect `/explore`, beranda 3D, dan tampilan mobile 360–390 px.
+Selesai: fondasi, hero, exploded view, katalog per part, marketplace (pencarian, kategori, komponen, harga, urut), detail produk (galeri, spesifikasi, stok, produk terkait, 404 produk), keranjang (persist, ubah jumlah, hapus, ongkir), register/login/logout lokal, checkout tervalidasi + guard login, halaman sukses pesanan, halaman 404, perbaikan poros rotasi 3D (sepeda diputar di titik tengahnya sendiri di hero, explore, saat katalog terbuka, desktop & mobile — tidak lagi mengorbit titik lain/melenceng ke belakang katalog), tes otomatis (70 tes) dan build hijau. Sudah dicek manual di Chrome: alur marketplace → detail → keranjang → login/daftar → checkout → sukses, redirect `/explore`, beranda 3D + rotasi hero/explore/katalog terbuka (desktop 1600×900, 1280×720 dan mobile 390×844), dan tampilan mobile marketplace/detail 360–390 px.
 
 Belum dikerjakan / ide:
 - Fitur warna frame/fork (non-destruktif): tint tekstur baseColor `tripo_part_3` (frame) & `tripo_part_8` (fork) lewat canvas pada material clone di `ExplodedScene`; rencana swatch Lime/Merah/Biru/Oranye + Asli. Jangan mengubah file GLB. Status: tawaran, belum diputuskan pemilik.
@@ -69,6 +69,7 @@ Belum dikerjakan / ide:
 - Di jsdom, `window.scrollTo` di-stub di `src/test/setup.ts`; `localStorage`/`sessionStorage` dibersihkan tiap tes.
 - Jangan mengandalkan `inert` di jsdom untuk menyembunyikan elemen dari query role (jsdom belum menerapkannya; di browser nyata bekerja).
 - Temuan 3D yang sengaja belum ditangani: scaling hover multi-mesh (front_wheel mesh 1+11, handlebar 4+7, front_derailleur 9+12), `Fit` reset zoom saat resize, fokus keyboard belum dikelola di CatalogPanel, dan path aset absolut `/models/...`, `/images/...` (deploy hanya via server yang menyajikan root, mis. `npm run dev`/`npm run preview`).
+- **Poros rotasi 3D:** model dipusatkan ke `TARGET` lewat inner group (`Box3` center) sehingga `OrbitControls` (target = `TARGET`) memutar sepeda di titik tengahnya. Penempatan di layar (kanan saat hero, kiri saat katalog kanan, naik di mobile, dsb.) diatur lewat `camera.setViewOffset` di `ExplodedScene` dengan nilai dari `bikeLayout` (`layout.ts`). Jangan menggeser `root.position`/`z` untuk offset layar — itu memindahkan sepeda dari target orbit dan membuatnya melayang saat diputar. Hanya beranda/explore yang punya canvas 3D; semua state memakai scene ini.
 - Alur CSS: `.btn`, `.btn-sm`, `.btn-primary`, `.btn-ghost`, `.input` di `src/index.css` (Tailwind 4 `@utility`); `:root { color-scheme: dark }`.
 
 ## Batasan

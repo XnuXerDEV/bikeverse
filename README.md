@@ -4,7 +4,7 @@ Marketplace spare part road bike premium — proyek tugas kuliah, **frontend saj
 
 ## Fitur
 
-- **Beranda 3D** — sepeda road bike interaktif (React Three Fiber) dengan exploded view saat scroll; klik komponen untuk membuka katalog spare part-nya.
+- **Beranda 3D** — sepeda road bike interaktif (React Three Fiber) dengan exploded view saat scroll; klik komponen untuk membuka katalog spare part-nya. Sepeda bisa diputar bebas dengan poros di tengah sepeda.
 - **Marketplace** — 20 spare part fiktif; cari nama, filter kategori (5), filter komponen dari katalog, rentang harga, dan urutan harga. Filter tersimpan di URL.
 - **Detail produk** — galeri 2 sudut, spesifikasi, stok dummy, pilihan jumlah, produk terkait.
 - **Keranjang** — tersimpan di localStorage, ubah jumlah (dibatasi stok), hapus item, ongkir simulasi Rp 50.000 (gratis mulai Rp 5 juta).
