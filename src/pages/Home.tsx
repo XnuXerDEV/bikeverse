@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { bicycleParts } from '../data/bicycle-parts';
 import CatalogPanel, { type Side } from '../components/CatalogPanel';
+import { setExploreBar } from '../components/layout/explore-bar';
 import { useTitle } from '../hooks/useTitle';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -50,6 +51,13 @@ export default function Home() {
     return () => window.removeEventListener('keydown', close);
   }, []);
 
+  // Bar "Pilih Komponen" di bawah navbar tampil saat sepeda sudah terpisah.
+  useEffect(() => {
+    setExploreBar(exploring);
+  }, [exploring]);
+
+  useEffect(() => () => setExploreBar(false), []);
+
   const choose = (id: string, clientX: number) => { setSide(clientX < window.innerWidth / 2 ? 'right' : 'left'); setSelected(id); };
 
   return (
@@ -71,11 +79,11 @@ export default function Home() {
           <p className="mt-4 text-mute">Sudah punya akun? <Link to="/login" className="text-chalk underline">Masuk</Link></p>
         </div>
 
-        <p className={`pointer-events-none absolute inset-x-0 top-5 text-center text-mute transition-opacity duration-500 ${exploring && !selected ? 'opacity-100' : 'opacity-0'}`}>Klik bagian sepeda untuk melihat katalognya.</p>
+        <p className={`pointer-events-none absolute inset-x-0 top-40 text-center text-mute transition-opacity duration-500 md:top-28 ${exploring && !selected ? 'opacity-100' : 'opacity-0'}`}>Klik bagian sepeda untuk melihat katalognya.</p>
 
         {/* Tidak terlihat; hanya muncul saat dinavigasi dengan keyboard. */}
         {exploring && (
-          <div className="absolute top-14 left-5 z-20">
+          <div className="absolute top-40 left-5 z-20 md:top-28">
             {bicycleParts.map((p) => <button key={p.id} className="sr-only focus:not-sr-only" onClick={() => choose(p.id, 0)}>{p.name}</button>)}
           </div>
         )}
