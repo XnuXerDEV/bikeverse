@@ -1,35 +1,78 @@
 # BIKEVERSE — panduan untuk agen penerus
 
-Tugas kuliah (non-komersial): marketplace sepeda premium, frontend saja. Komunikasi dengan pemilik dalam bahasa Indonesia.
+Tugas kuliah (non-komersial): marketplace sepeda premium, frontend saja, tanpa backend.
+Komunikasi dengan pemilik dalam bahasa Indonesia.
 PRD ada di Notion pemilik: "BikeVerse" (https://app.notion.com/43fe3ff200618129aa44e5fb4a2ada8f).
+Repo GitHub (private): https://github.com/XnuXerDEV/bikeverse (branch `main`).
 
 ## Menjalankan
-`npm install`, lalu `npm run dev`. Cek dengan `npm run build`. Pemilik memakai Windows PowerShell:
-tulis tiap perintah di blok kode terpisah.
+Pemilik memakai Windows PowerShell: tulis tiap perintah di blok kode terpisah.
+
+```powershell
+npm install
+npm run dev
+```
+
+- `npm run build` — typecheck (`tsc --noEmit`) + build Vite.
+- `npm test` — seluruh tes Vitest sekali jalan; `npm run test:watch` untuk mode pantau.
+- `node scripts/render-product-images.mjs` — regenerasi 20 gambar produk (butuh Chrome + Vite dev server internal di port 5199 dan CDP 9333; jangan jalankan saat `npm run dev` memakai port itu).
 
 ## Stack dan struktur
-React, TypeScript, Vite, Tailwind 4, React Router, React Three Fiber, Drei, GSAP ScrollTrigger.
+React 19, TypeScript, Vite, Tailwind 4, React Router, React Three Fiber, Drei, GSAP ScrollTrigger.
+Tes: Vitest + jsdom + Testing Library + jest-dom + user-event.
 
-- `src/pages/Home.tsx` — hero + exploded view saat scroll (satu section 400vh)
+- `src/pages/Home.tsx` — hero + exploded view saat scroll (satu section 400vh); 3D jangan diubah tanpa perlu
 - `src/features/bicycle-3d/` — canvas, animasi, fallback WebGL
-- `src/components/CatalogPanel.tsx` — katalog part yang diklik
+- `src/components/CatalogPanel.tsx` — katalog part yang diklik; tiap produk (gambar, nama) menaut ke detail, ada tautan "Lihat spare part <komponen>" ke `/marketplace?part=<partId>`
+- `src/components/layout/Layout.tsx` — header (nav, ikon keranjang + badge jumlah, Masuk/Daftar atau nama + Keluar), footer kredit COREVIS, scroll-to-top saat pindah halaman (kecuali URL dengan `#`)
+- `src/components/RequireAuth.tsx` — guard `/checkout`; tamu dialihkan ke `/login` dengan `state.from` (jalur asal) lalu kembali setelah login/daftar
+- `src/components/ui/` — `icons.tsx`, `ProductCard.tsx`, `QuantityStepper.tsx`, `AuthShell.tsx`, `Field.tsx`
 - `src/data/bicycle-parts.ts` — 10 komponen dari 13 mesh `tripo_part_N`, jarak pisah
-- `src/data/products.ts` — 20 produk fiktif (2 per komponen)
+- `src/data/products.ts` — 20 produk spare part fiktif (2 per komponen), kategori, deskripsi, spesifikasi, stok dummy, daftar gambar
+- `src/features/catalog/filter.ts` — logika pencarian/filter/urut marketplace (murni, tanpa React)
+- `src/features/cart/` — `cart.ts` (operasi keranjang murni + total + ongkir, `CART_KEY`, `SHIPPING_COST`, `FREE_SHIPPING_MIN`) dan `CartProvider.tsx` (Context, persist ke localStorage)
+- `src/features/auth/` — `auth.ts` (validasi, akun di localStorage `bikeverse:users:v1`, sesi di sessionStorage `bikeverse:session:v1`, `safePath`) dan `AuthProvider.tsx`
+- `src/features/orders/order.ts` — tipe pesanan, `makeOrderId`, `validateBuyer`, `PAYMENT_METHODS`, simpan/baca pesanan terakhir di sessionStorage (`bikeverse:last-order:v1`)
+- `src/hooks/useTitle.ts`, `src/utils/format.ts` (`rupiah`, `formatDateTime`)
+- `src/pages/` — `Marketplace`, `ProductDetail`, `Cart`, `Login`, `Register`, `Checkout`, `OrderSuccess`, `NotFound`
+- `src/test/` — setup (`setup.ts`) dan tes integrasi RTL (`catalog.test.tsx`, `catalog-panel.test.tsx`, `shop-flow.test.tsx`); tes unit di samping modul (`*.test.ts`)
+- `public/images/products/<partId>-1.png` dan `<partId>-2.png` — 20 PNG hasil render mesh asli `bicycle.glb` (latar grid gelap seperti stage); produk 1 pakai sudut 1, produk 2 pakai sudut 2, galeri menampilkan keduanya
+
+## Rute
+`/` (beranda + explore) · `/explore` → alihkan ke `/#explore` · `/marketplace` · `/product/:id` · `/cart` · `/login` · `/register` · `/checkout` (wajib login; keranjang kosong → `/`) · `/order-success` (tanpa pesanan → `/`) · `*` → halaman 404.
 
 ## Keputusan pemilik (berbeda dari PRD)
 - Explore berada di halaman awal; `/explore` hanya dialihkan ke `/#explore`. PRD belum diperbarui.
 - Saat terpisah, sepeda memenuhi layar tanpa daftar komponen terlihat. Pilih lewat klik/tap part.
 - Part yang disorot sedikit membesar. Katalog muncul di sisi berlawanan, beranimasi, tidak menutupi part.
 - Transisi dari hero ke explore harus mulus.
+- Marketplace hanya berisi spare part road bike dari model 3D (bukan sepeda utuh/aksesori), 20 produk fiktif yang sudah ada. Kategori turunan komponen (5): `frame-fork` Frame & Fork, `wheels` Roda, `cockpit` Cockpit, `saddle` Saddle & Seatpost, `drivetrain` Drivetrain.
+- Filter marketplace disimpan di URL search params: `q`, `kategori`, `part`, `harga` (`di-bawah-2`, `2-5`, `5-10`, `di-atas-10`), `urut` (`default`, `termurah`, `termahal`). Tautan dari katalog memakai `/marketplace?part=<partId>`.
+- State global memakai React Context + localStorage/sessionStorage, bukan Zustand seperti di PRD.
+- Ongkir simulasi `Rp 50.000`; gratis jika subtotal ≥ `Rp 5.000.000`. Total = subtotal + ongkir. Tidak ada payment gateway/backend.
+- Stok dummy per produk menjadi batas jumlah item di keranjang (1..stok).
+- Akun tersimpan di localStorage (kata sandi apa adanya — murni demo, jangan untuk produksi); sesi login di sessionStorage; daftar langsung login; login salah memberi pesan umum "Email atau kata sandi salah."; logout menghapus sesi. `from` redirect disanitasi agar hanya jalur internal.
+- Pesanan disimpan di sessionStorage; nomor pesanan `BV-YYYYMMDD-XXXXXX` (tanggal lokal + 6 karakter acak dari alfabet 32 karakter tanpa I/O/0/1: `ABCDEFGHJKLMNPQRSTUVWXYZ23456789`). Keranjang dikosongkan setelah pesanan berhasil.
+- Gambar produk dibuat dengan merender mesh asli dari `bicycle.glb` (bukan gambar stok/AI).
 
 ## Status
-Selesai: fondasi, hero, exploded view, katalog per part.
-Belum: marketplace (pencarian, filter), detail produk, keranjang (tahap 3); login, register,
-checkout simulasi, pengujian acceptance criteria (tahap 4). Route-nya masih halaman penanda.
-Ide yang ditawarkan, belum diputuskan: warna frame/fork (tekstur asli hitam).
+Selesai: fondasi, hero, exploded view, katalog per part, marketplace (pencarian, kategori, komponen, harga, urut), detail produk (galeri, spesifikasi, stok, produk terkait, 404 produk), keranjang (persist, ubah jumlah, hapus, ongkir), register/login/logout lokal, checkout tervalidasi + guard login, halaman sukses pesanan, halaman 404, tes otomatis (65 tes) dan build hijau. Sudah dicek manual di Chrome: alur marketplace → detail → keranjang → login/daftar → checkout → sukses, redirect `/explore`, beranda 3D, dan tampilan mobile 360–390 px.
+
+Belum dikerjakan / ide:
+- Fitur warna frame/fork (non-destruktif): tint tekstur baseColor `tripo_part_3` (frame) & `tripo_part_8` (fork) lewat canvas pada material clone di `ExplodedScene`; rencana swatch Lime/Merah/Biru/Oranye + Asli. Jangan mengubah file GLB. Status: tawaran, belum diputuskan pemilik.
+- Pengujian acceptance criteria PRD secara formal dan pembaruan PRD Notion (masih menyebut `/explore` sebagai halaman dan Zustand).
+- Uji di perangkat sentuh asli.
+
+## Catatan teknis & temuan lama
+- Tes integrasi me-mock `src/pages/Home` (`vi.mock('../pages/Home', ...)`) karena Home memuat WebGL/GSAP; alur 3D diuji manual di browser.
+- `tsconfig.json` hanya meng-include `src`, jadi file tes ikut diperiksa `tsc --noEmit` saat `npm run build`; impor `describe/it/expect` eksplisit dari `vitest`.
+- Di jsdom, `window.scrollTo` di-stub di `src/test/setup.ts`; `localStorage`/`sessionStorage` dibersihkan tiap tes.
+- Jangan mengandalkan `inert` di jsdom untuk menyembunyikan elemen dari query role (jsdom belum menerapkannya; di browser nyata bekerja).
+- Temuan 3D yang sengaja belum ditangani: scaling hover multi-mesh (front_wheel mesh 1+11, handlebar 4+7, front_derailleur 9+12), `Fit` reset zoom saat resize, fokus keyboard belum dikelola di CatalogPanel, dan path aset absolut `/models/...`, `/images/...` (deploy hanya via server yang menyajikan root, mis. `npm run dev`/`npm run preview`).
+- Alur CSS: `.btn`, `.btn-sm`, `.btn-primary`, `.btn-ghost`, `.input` di `src/index.css` (Tailwind 4 `@utility`); `:root { color-scheme: dark }`.
 
 ## Batasan
 - Model `public/models/bicycle.glb` dari COREVIS Library (lib.corevisos.com). Pertahankan kredit di footer.
 - Jangan gabungkan mesh atau hapus metadata penanda AI saat optimasi.
 - Model tanpa pedal; rem tidak punya mesh sendiri; bekas potongan mesh tidak tertutup.
-- Belum diuji di perangkat sentuh asli.
+- Gambar produk memperlihatkan mesh scan asli dengan latar grid; belum diganti ilustrasi/retouch.

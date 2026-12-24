@@ -4,11 +4,13 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { bicycleParts } from '../data/bicycle-parts';
 import CatalogPanel, { type Side } from '../components/CatalogPanel';
+import { useTitle } from '../hooks/useTitle';
 
 gsap.registerPlugin(ScrollTrigger);
 const ExploreCanvas = lazy(() => import('../features/bicycle-3d/ExploreCanvas'));
 
 export default function Home() {
+  useTitle('BIKEVERSE — Kenali sepeda sampai komponennya');
   const track = useRef<HTMLElement>(null);
   const progress = useRef(0);
   const [exploring, setExploring] = useState(false);

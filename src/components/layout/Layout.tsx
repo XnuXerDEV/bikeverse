@@ -1,27 +1,90 @@
-import { Link, NavLink, Outlet } from 'react-router';
+import { useEffect } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router';
+import { useAuth } from '../../features/auth/AuthProvider';
+import { useCart } from '../../features/cart/CartProvider';
+import { CartIcon } from '../ui/icons';
 
-const nav = [['/', 'Beranda'], ['/marketplace', 'Marketplace']];
+const nav = [
+  ['/', 'Beranda'],
+  ['/marketplace', 'Marketplace'],
+];
 
 export default function Layout() {
+  const { pathname, hash } = useLocation();
+  const { user, logout } = useAuth();
+  const { count } = useCart();
+
+  // Halaman baru selalu mulai dari atas; tautan dengan # (mis. /#explore) ditangani Home.
+  useEffect(() => {
+    if (!hash) window.scrollTo(0, 0);
+  }, [pathname, hash]);
+
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="flex flex-wrap items-center gap-x-8 border-b border-line px-5 py-3 md:px-10">
-        <Link to="/" className="wide text-xl font-extrabold tracking-tight">BIKEVERSE</Link>
+      <header className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-line px-5 py-3 md:px-10">
+        <Link to="/" className="wide text-xl font-extrabold tracking-tight">
+          BIKEVERSE
+        </Link>
         <nav aria-label="Utama" className="order-3 flex w-full gap-6 md:order-none md:w-auto">
           {nav.map(([to, label]) => (
-            <NavLink key={to} to={to} end className={({ isActive }) => `py-2.5 ${isActive ? 'text-lime' : 'text-mute hover:text-chalk'}`}>{label}</NavLink>
+            <NavLink
+              key={to}
+              to={to}
+              end
+              className={({ isActive }) => `py-2.5 ${isActive ? 'text-lime' : 'text-mute hover:text-chalk'}`}
+            >
+              {label}
+            </NavLink>
           ))}
-          <Link to="/#explore" className="py-2.5 text-mute hover:text-chalk">Explore</Link>
+          <Link to="/#explore" className="py-2.5 text-mute hover:text-chalk">
+            Explore
+          </Link>
         </nav>
-        <div className="ml-auto flex items-center gap-2">
-          <Link to="/login" className="btn hover:text-lime">Masuk</Link>
-          <Link to="/register" className="btn-ghost">Daftar</Link>
+        <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+          <Link
+            to="/cart"
+            aria-label={`Keranjang, ${count} item`}
+            className="relative grid size-11 place-items-center border border-line text-chalk hover:border-lime hover:text-lime"
+          >
+            <CartIcon className="size-5" />
+            {count > 0 && (
+              <span
+                aria-hidden="true"
+                className="absolute -top-2 -right-2 grid min-w-5 place-items-center bg-lime px-1 text-xs leading-5 font-bold text-asphalt"
+              >
+                {count > 99 ? '99+' : count}
+              </span>
+            )}
+          </Link>
+          {user ? (
+            <>
+              <span className="hidden max-w-32 truncate text-sm text-mute sm:inline" title={user.name}>
+                {user.name}
+              </span>
+              <button type="button" onClick={logout} className="btn-sm border border-line hover:border-lime">
+                Keluar
+              </button>
+            </>
+          ) : (
+            <>
+              <Link to="/login" className="btn-sm hover:text-lime">
+                Masuk
+              </Link>
+              <Link to="/register" className="btn-sm border border-line hover:border-lime">
+                Daftar
+              </Link>
+            </>
+          )}
         </div>
       </header>
-      <main className="flex-1"><Outlet /></main>
+      <main className="flex-1">
+        <Outlet />
+      </main>
       <footer className="border-t border-line px-5 py-6 text-sm text-mute md:px-10">
         Demo tugas kuliah, tanpa transaksi sungguhan. Model 3D: COREVIS Library (dibuat dengan Tripo Studio),{' '}
-        <a className="underline" href="https://lib.corevisos.com" target="_blank" rel="noreferrer">lib.corevisos.com</a>
+        <a className="underline" href="https://lib.corevisos.com" target="_blank" rel="noreferrer">
+          lib.corevisos.com
+        </a>
       </footer>
     </div>
   );
