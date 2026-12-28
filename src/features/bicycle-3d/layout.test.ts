@@ -24,4 +24,11 @@ describe('bikeLayout', () => {
   it('mobile dengan katalog bawah: sepeda naik dan sedikit mengecil', () => {
     expect(bikeLayout(0.9, false, 1, 'right')).toEqual({ scale: 0.81, offsetX: 0, offsetY: -0.24 });
   });
+
+  it('transisi ke marketplace menggeser sepeda keluar layar ke kiri tanpa mengubah skala', () => {
+    expect(bikeLayout(1, true, 1, null, 0).offsetX).toBe(0);
+    expect(bikeLayout(1, true, 1, null, 0.5).offsetX).toBeCloseTo(-0.575);
+    expect(bikeLayout(1, true, 1, null, 1)).toEqual({ scale: 1, offsetX: -1.15, offsetY: 0 });
+    expect(bikeLayout(0.9, false, 1, null, 1)).toEqual({ scale: 0.9, offsetX: -1.15, offsetY: 0 });
+  });
 });

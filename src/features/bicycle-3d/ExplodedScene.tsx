@@ -5,8 +5,15 @@ import { Box3, MathUtils, Mesh, MeshStandardMaterial, Vector3, type Group, type 
 import { bicycleParts } from '../../data/bicycle-parts';
 import { URL, TARGET } from './BicycleViewer';
 import { bikeLayout } from './layout';
+import { landingPhase } from '../landing/sequence';
 
-type Props = { progress: React.RefObject<number>; selected: string | null; onSelect: (id: string, clientX: number) => void; side: 'left' | 'right' };
+type Props = {
+  progress: React.RefObject<number>;
+  selected: string | null;
+  onSelect: (id: string, clientX: number) => void;
+  side: 'left' | 'right';
+  scrollCards: boolean;
+};
 
 function partOf(object: Object3D | null): string | null {
   for (let o = object; o; o = o.parent) {
@@ -16,7 +23,7 @@ function partOf(object: Object3D | null): string | null {
   return null;
 }
 
-export default function ExplodedScene({ progress, selected, onSelect, side }: Props) {
+export default function ExplodedScene({ progress, selected, onSelect, side, scrollCards }: Props) {
   const { scene } = useGLTF(URL);
   const [hovered, setHovered] = useState<string | null>(null);
   const root = useRef<Group>(null);
@@ -57,13 +64,14 @@ export default function ExplodedScene({ progress, selected, onSelect, side }: Pr
   useFrame((_, delta) => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     current.current = reduced ? progress.current : MathUtils.damp(current.current, progress.current, 5, delta);
-    // 0–20% utuh, 20–75% memisah, 75–100% diam untuk eksplorasi
-    const t = MathUtils.smoothstep(current.current, 0.15, 0.75);
+    const phase = landingPhase(current.current, scrollCards);
+    // 0..1: terurai penuh saat jeda eksplorasi, menyatu lagi saat transisi ke marketplace.
+    const t = phase.explode;
     for (const { id, node, base, size, offset } of nodes) {
       node.position.set(base.x + offset[0] * t, base.y + offset[1] * t, base.z + offset[2] * t);
       // Komponen di bawah kursor (atau yang dipilih) sedikit membesar.
       const target = id === hovered || id === selected ? 1.12 : 1;
-      const k = MathUtils.damp(node.scale.x / size.x, target, 12, delta);
+      const k = reduced ? target : MathUtils.damp(node.scale.x / size.x, target, 12, delta);
       node.scale.copy(size).multiplyScalar(k);
     }
 
@@ -71,11 +79,13 @@ export default function ExplodedScene({ progress, selected, onSelect, side }: Pr
     const visibleH = 0.536 * Math.max(1.7, 1.15 / (0.536 * aspect));
     const visibleW = visibleH * aspect;
     const wide = width >= 1024;
-    const intro = MathUtils.smoothstep(current.current, 0, 0.35);
+    const intro = phase.intro;
     const baseScale = MathUtils.lerp(wide ? 0.8 : 0.95, Math.min(1, visibleW / 2, visibleH / 1.35), intro);
     // Penempatan sepeda di layar memakai view offset kamera (bukan menggeser posisinya),
     // supaya poros orbit tetap tepat di tengah sepeda saat diputar.
-    const { scale, offsetX, offsetY } = bikeLayout(baseScale, wide, intro, selected ? side : null);
+    const focusSide = phase.exploring && selected ? side : null;
+    const exit = reduced ? (phase.exit >= 1 ? 1 : 0) : phase.exit;
+    const { scale, offsetX, offsetY } = bikeLayout(baseScale, wide, intro, focusSide, exit);
     const p = pose.current;
     const ease = (from: number, to: number) => (reduced || !p.ready ? to : MathUtils.damp(from, to, 6, delta));
     p.scale = ease(p.scale, scale);
@@ -106,7 +116,11 @@ export default function ExplodedScene({ progress, selected, onSelect, side }: Pr
       {/* Model dipusatkan ke TARGET supaya poros rotasi (target OrbitControls) tepat di tengah sepeda. */}
       <group position={[TARGET.x - center.x, TARGET.y - center.y, TARGET.z - center.z]}>
         <primitive object={model}
-          onClick={(e: ThreeEvent<MouseEvent>) => { e.stopPropagation(); const id = partOf(e.object); if (id && e.delta < 6 && current.current > 0.6) onSelect(id, e.nativeEvent.clientX); }}
+          onClick={(e: ThreeEvent<MouseEvent>) => {
+            e.stopPropagation();
+            const id = partOf(e.object);
+            if (id && e.delta < 6 && landingPhase(current.current, scrollCards).exploring) onSelect(id, e.nativeEvent.clientX);
+          }}
           onPointerOver={(e: ThreeEvent<PointerEvent>) => hover(e, true)}
           onPointerOut={(e: ThreeEvent<PointerEvent>) => hover(e, false)} />
       </group>

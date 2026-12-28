@@ -16,6 +16,7 @@ export function bikeLayout(
   wide: boolean,
   intro: number,
   selectedSide: 'left' | 'right' | null,
+  exit = 0,
 ): BikeLayout {
   let scale = baseScale;
   let offsetX = wide ? 0.2 * (1 - intro) : 0;
@@ -31,5 +32,7 @@ export function bikeLayout(
       offsetY = -0.24;
     }
   }
+  // Transisi ke marketplace: sepeda utuh keluar layar ke kiri.
+  if (exit > 0) offsetX -= 1.15 * exit;
   return { scale, offsetX, offsetY };
 }
