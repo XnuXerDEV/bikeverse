@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 const ExploreCanvas = lazy(() => import('../features/bicycle-3d/ExploreCanvas'));
 
 export default function Home() {
-  useTitle('BIKEVERSE — Kenali sepeda sampai komponennya');
+  useTitle('BIKEVERSE — Bike Better');
   const track = useRef<HTMLElement>(null);
   const progress = useRef(0);
   const [exploring, setExploring] = useState(false);
@@ -63,7 +63,10 @@ export default function Home() {
         </div>
 
         <div ref={hero} className="pointer-events-none absolute inset-x-0 bottom-0 px-5 pb-20 md:px-10 lg:top-0 lg:flex lg:w-2/5 lg:flex-col lg:justify-center lg:pb-0 [&_a]:pointer-events-auto">
-          <h1 className="wide text-3xl leading-none font-extrabold tracking-tight md:text-5xl">Kenali sepeda sampai komponennya.</h1>
+          <h1 className="wide text-4xl leading-[0.9] font-extrabold tracking-tight uppercase md:text-6xl">
+            Bike<br />
+            <span className="text-lime">Better.</span>
+          </h1>
           <p className="mt-4 max-w-md text-mute md:text-lg">Gulir ke bawah untuk memisahkan road bike aero karbon ini, lalu klik bagiannya.</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/#explore" className="btn-primary">Jelajahi sepeda</Link>
@@ -87,7 +90,7 @@ export default function Home() {
                 </span>
                 Road Bike Aero
               </p>
-              <h2 className="wide item delay-2 mt-2 text-3xl leading-none font-extrabold tracking-tight uppercase md:text-5xl">
+              <h2 className="wide item delay-2 mt-2 text-2xl leading-none font-extrabold tracking-tight uppercase md:text-4xl">
                 Pilih <span className="text-lime">Komponen.</span>
               </h2>
             </div>
