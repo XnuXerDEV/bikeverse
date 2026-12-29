@@ -1,0 +1,139 @@
+[
+  {
+    "ac": "AC-01",
+    "vp": "desktop 1440×900",
+    "name": "landing tampil dengan judul, hero, dan kredit COREVIS",
+    "pass": true,
+    "detail": {
+      "title": "BIKEVERSE — Bike Better",
+      "h1": "BIKE BETTER.",
+      "footer": "Demo tugas kuliah, tanpa transaksi sungguhan. Model 3D: COREVIS Library (dibuat dengan Tripo Studio), lib.corevisos.com"
+    }
+  },
+  {
+    "ac": "AC-04",
+    "vp": "desktop 1440×900",
+    "name": "canvas 3D tampil di hero tanpa fallback",
+    "pass": true,
+    "detail": {
+      "w": 1440,
+      "h": 900,
+      "x": 0,
+      "y": 69
+    }
+  },
+  {
+    "ac": "AC-07",
+    "vp": "desktop 1440×900",
+    "name": "model bicycle.glb dimuat dari aset lokal",
+    "pass": true,
+    "detail": {
+      "response": {
+        "url": "http://127.0.0.1:5173/models/bicycle.glb",
+        "status": 200,
+        "type": "Fetch"
+      },
+      "entry": {
+        "url": "http://127.0.0.1:5173/models/bicycle.glb",
+        "dur": 1122,
+        "transfer": 3486148
+      }
+    }
+  },
+  {
+    "ac": "AC-06",
+    "vp": "desktop 1440×900",
+    "name": "tidak ada overflow horizontal di beranda",
+    "pass": true,
+    "detail": {
+      "overflow": 0,
+      "btnPrimaryVisible": true,
+      "innerWidth": 1440
+    }
+  },
+  {
+    "ac": "AC-07",
+    "vp": "desktop 1440×900",
+    "name": "13 mesh komponen pada model tersedia di scene",
+    "pass": true,
+    "detail": {
+      "meshCount": 13,
+      "parts": 10
+    }
+  },
+  {
+    "ac": "AC-09",
+    "vp": "desktop 1440×900",
+    "name": "komponen terurai bertahap mengikuti scroll",
+    "pass": true,
+    "detail": {
+      "lowFrac": 0,
+      "midFrac": 0.5,
+      "holdFrac": 1
+    }
+  },
+  {
+    "ac": "AC-09",
+    "vp": "desktop 1440×900",
+    "name": "fase UI: hero memudar lalu judul explore & tombol komponen tampil",
+    "pass": true,
+    "detail": {
+      "lowUi": {
+        "exploring": false,
+        "heroVis": "visible",
+        "heroOpacity": 0.375,
+        "scrollY": 429
+      },
+      "midUi": {
+        "exploring": false,
+        "heroVis": "hidden",
+        "scrollY": 1365
+      },
+      "holdUi": {
+        "exploring": true,
+        "headText": "ROAD BIKE AERO\n\nPILIH KOMPONEN.\n\nKlik komponen pada sepeda untuk melihat pilihan spare part-nya.",
+        "heroVis": "hidden",
+        "heroOpacity": 0,
+        "buttons": [
+          "Frame",
+          "Fork",
+          "Roda depan",
+          "Roda belakang",
+          "Handlebar",
+          "Saddle dan seatpost",
+          "Crankset dan rantai",
+          "Front derailleur",
+          "Rear derailleur",
+          "Cassette"
+        ],
+        "scrollY": 2877
+      }
+    }
+  },
+  {
+    "ac": "AC-10",
+    "vp": "desktop 1440×900",
+    "name": "scroll ke atas menyatukan komponen kembali & menutup mode explore",
+    "pass": true,
+    "detail": {
+      "backFrac": 0,
+      "backUi": {
+        "exploring": false,
+        "heroVis": "visible",
+        "heroOpacity": 0.375,
+        "scrollY": 429
+      },
+      "lowHeroOpacity": 0.375
+    }
+  },
+  {
+    "ac": "AC-34",
+    "vp": "desktop 1440×900",
+    "name": "tidak ada error JS/HTTP pada alur landing & eksplorasi 3D",
+    "pass": true,
+    "detail": {
+      "errors": [],
+      "bad": []
+    }
+  }
+]

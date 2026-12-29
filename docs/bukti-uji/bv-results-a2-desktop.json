@@ -1,0 +1,157 @@
+[
+  {
+    "ac": "AC-11",
+    "vp": "desktop 1440×900",
+    "name": "10 kelompok komponen dapat diklik & dipilih",
+    "pass": true,
+    "detail": {
+      "selectedOk": 10,
+      "closeOk": 10,
+      "details": [
+        {
+          "partId": "frame",
+          "mesh": 3,
+          "okSel": true
+        },
+        {
+          "partId": "fork",
+          "mesh": 8,
+          "okSel": true
+        },
+        {
+          "partId": "front_wheel",
+          "mesh": 1,
+          "okSel": true
+        },
+        {
+          "partId": "rear_wheel",
+          "mesh": 0,
+          "okSel": true
+        },
+        {
+          "partId": "handlebar",
+          "mesh": 4,
+          "okSel": true
+        },
+        {
+          "partId": "saddle_seatpost",
+          "mesh": 6,
+          "okSel": true
+        },
+        {
+          "partId": "crankset_chain",
+          "mesh": 2,
+          "okSel": true
+        },
+        {
+          "partId": "front_derailleur",
+          "mesh": 9,
+          "okSel": true
+        },
+        {
+          "partId": "rear_derailleur",
+          "mesh": 5,
+          "okSel": true
+        },
+        {
+          "partId": "cassette",
+          "mesh": 10,
+          "okSel": true
+        }
+      ]
+    }
+  },
+  {
+    "ac": "AC-11",
+    "vp": "desktop 1440×900",
+    "name": "komponen terpilih & hover diberi highlight (emissive + membesar)",
+    "pass": true,
+    "detail": {
+      "highlightOk": 10,
+      "hoverResult": {
+        "point": {
+          "x": 938,
+          "y": 505
+        },
+        "hoverHighlighted": [
+          "fork"
+        ],
+        "hoverScale": 1.1064891678825326,
+        "afterOutEmissive": 0,
+        "ok": true
+      },
+      "failures": []
+    }
+  },
+  {
+    "ac": "AC-12",
+    "vp": "desktop 1440×900",
+    "name": "panel menampilkan nama, deskripsi, dan 2 produk sesuai komponen",
+    "pass": true,
+    "detail": {
+      "infoOk": 10,
+      "failures": []
+    }
+  },
+  {
+    "ac": "AC-13",
+    "vp": "desktop 1440×900",
+    "name": "tautan produk & katalog di panel sesuai komponen",
+    "pass": true,
+    "detail": {
+      "linksOk": 10,
+      "failures": []
+    }
+  },
+  {
+    "ac": "AC-11",
+    "vp": "desktop 1440×900",
+    "name": "mesh kedua dalam kelompok yang sama memilih komponen yang sama",
+    "pass": true,
+    "detail": [
+      {
+        "partId": "handlebar",
+        "mesh": 7,
+        "title": "Handlebar",
+        "ok": true
+      },
+      {
+        "partId": "front_wheel",
+        "mesh": 11,
+        "title": "Roda depan",
+        "ok": true
+      },
+      {
+        "partId": "front_derailleur",
+        "mesh": 12,
+        "title": "Front derailleur",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "ac": "AC-13",
+    "vp": "desktop 1440×900",
+    "name": "tautan \"Lihat spare part frame\" membuka marketplace terfilter",
+    "pass": false,
+    "detail": {
+      "path": "/marketplace?part=frame",
+      "status": "Menampilkan 2 dari 20 produk",
+      "names": [
+        "Aero R7",
+        "Alloy Sprint"
+      ],
+      "chip": false
+    }
+  },
+  {
+    "ac": "AC-34",
+    "vp": "desktop 1440×900",
+    "name": "tidak ada error JS/HTTP pada interaksi 3D & katalog",
+    "pass": true,
+    "detail": {
+      "errors": [],
+      "bad": []
+    }
+  }
+]

@@ -1,0 +1,903 @@
+[
+  {
+    "ac": "AC-17",
+    "vp": "desktop 1440×900",
+    "name": "katalog menampilkan 20 produk lokal yang benar",
+    "pass": true,
+    "detail": {
+      "h1": "Spare part road bike",
+      "status": "Menampilkan 20 dari 20 produk",
+      "count": 20,
+      "first": {
+        "href": "/product/frame-1",
+        "name": "Aero R7",
+        "priceText": "Rp 18.500.000",
+        "category": "Frame & Fork",
+        "imgOk": true
+      },
+      "last": {
+        "href": "/product/cassette-2",
+        "name": "Valley 11-34",
+        "priceText": "Rp 900.000",
+        "category": "Drivetrain",
+        "imgOk": false
+      }
+    }
+  },
+  {
+    "ac": "AC-17",
+    "vp": "desktop 1440×900",
+    "name": "gambar & kategori produk tampil",
+    "pass": true,
+    "detail": {
+      "imgsOk": 20,
+      "cats": [
+        "Frame & Fork",
+        "Roda",
+        "Cockpit",
+        "Saddle & Seatpost",
+        "Drivetrain"
+      ]
+    }
+  },
+  {
+    "ac": "AC-18",
+    "vp": "desktop 1440×900",
+    "name": "pencarian nama produk & keadaan kosong",
+    "pass": true,
+    "detail": {
+      "s1": {
+        "status": "Menampilkan 2 dari 20 produk",
+        "names": [
+          "Vortex 50 Depan",
+          "Vortex 60 Belakang"
+        ],
+        "url": "/marketplace?q=vortex"
+      },
+      "s2": {
+        "status": "Menampilkan 0 dari 20 produk",
+        "emptyHeading": true,
+        "cards": 0
+      },
+      "s3": {
+        "status": "Menampilkan 20 dari 20 produk",
+        "q": "",
+        "cards": 20,
+        "url": "/marketplace"
+      }
+    }
+  },
+  {
+    "ac": "AC-19",
+    "vp": "desktop 1440×900",
+    "name": "filter kategori & toggle",
+    "pass": true,
+    "detail": {
+      "c1": {
+        "status": "Menampilkan 4 dari 20 produk",
+        "names": [
+          "Vortex 50 Depan",
+          "Climb 30 Depan",
+          "Vortex 60 Belakang",
+          "Climb 30 Belakang"
+        ],
+        "url": "?kategori=wheels",
+        "pressed": [
+          "Roda"
+        ]
+      },
+      "c2": {
+        "status": "Menampilkan 8 dari 20 produk",
+        "count": 8,
+        "url": "?kategori=drivetrain",
+        "pressed": [
+          "Drivetrain"
+        ]
+      },
+      "c3": {
+        "status": "Menampilkan 20 dari 20 produk",
+        "count": 20,
+        "url": ""
+      }
+    }
+  },
+  {
+    "ac": "AC-19",
+    "vp": "desktop 1440×900",
+    "name": "filter kategori tersimpan di URL setelah reload",
+    "pass": true,
+    "detail": {
+      "status": "Menampilkan 4 dari 20 produk",
+      "count": 4,
+      "pressed": [
+        "Roda"
+      ]
+    }
+  },
+  {
+    "ac": "AC-20",
+    "vp": "desktop 1440×900",
+    "name": "filter rentang harga (4 rentang)",
+    "pass": true,
+    "detail": [
+      {
+        "id": "di-bawah-2",
+        "expected": 5,
+        "status": "Menampilkan 5 dari 20 produk",
+        "namesOk": true,
+        "urlOk": true
+      },
+      {
+        "id": "2-5",
+        "expected": 8,
+        "status": "Menampilkan 8 dari 20 produk",
+        "namesOk": true,
+        "urlOk": true
+      },
+      {
+        "id": "5-10",
+        "expected": 6,
+        "status": "Menampilkan 6 dari 20 produk",
+        "namesOk": true,
+        "urlOk": true
+      },
+      {
+        "id": "di-atas-10",
+        "expected": 1,
+        "status": "Menampilkan 1 dari 20 produk",
+        "namesOk": true,
+        "urlOk": true
+      }
+    ]
+  },
+  {
+    "ac": "AC-20",
+    "vp": "desktop 1440×900",
+    "name": "filter harga dapat direset",
+    "pass": true,
+    "detail": {
+      "status": "Menampilkan 20 dari 20 produk",
+      "count": 20
+    }
+  },
+  {
+    "ac": "AC-21",
+    "vp": "desktop 1440×900",
+    "name": "urut termurah & termahal",
+    "pass": true,
+    "detail": {
+      "lowFirst": [
+        "Shift M1",
+        "Valley 11-34",
+        "Classic Drop"
+      ],
+      "lowLast": "Aero R7",
+      "highFirst": [
+        "Aero R7",
+        "Vortex 60 Belakang",
+        "Vortex 50 Depan"
+      ],
+      "expectedAscFirst": "Shift M1",
+      "expectedDescFirst": "Aero R7",
+      "resetFirst": "Aero R7",
+      "urls": [
+        "?urut=termurah",
+        "?urut=termahal",
+        ""
+      ]
+    }
+  },
+  {
+    "ac": "AC-22",
+    "vp": "desktop 1440×900",
+    "name": "detail produk sesuai ID, galeri, spesifikasi",
+    "pass": true,
+    "detail": {
+      "detBefore": {
+        "path": "/product/front_derailleur-2",
+        "h1": "Shift M1",
+        "title": "Shift M1 — BIKEVERSE",
+        "mainImg": "/images/products/front_derailleur-2.png",
+        "mainImgOk": true,
+        "galleryBtns": 2,
+        "related": true
+      },
+      "detAfter": {
+        "img": "/images/products/front_derailleur-1.png",
+        "alt": "Shift M1 tampilan 2",
+        "pressed": "true"
+      }
+    }
+  },
+  {
+    "ac": "AC-22",
+    "vp": "desktop 1440×900",
+    "name": "produk tidak dikenal menampilkan pesan tidak ditemukan",
+    "pass": true,
+    "detail": {
+      "h1": "Produk tidak ditemukan",
+      "hasBack": true
+    }
+  },
+  {
+    "ac": "AC-23",
+    "vp": "desktop 1440×900",
+    "name": "tambah produk dari detail ke keranjang",
+    "pass": true,
+    "detail": {
+      "qtyBeforeAdd": "2",
+      "addState": {
+        "badge": "Keranjang, 2 item",
+        "msg": "Ditambahkan ke keranjang. Lihat keranjang",
+        "storage": "[{\"productId\":\"front_derailleur-2\",\"qty\":2}]"
+      }
+    }
+  },
+  {
+    "ac": "AC-23",
+    "vp": "desktop 1440×900",
+    "name": "keranjang menampilkan produk yang ditambahkan",
+    "pass": true,
+    "detail": {
+      "h1": "Keranjang",
+      "count": "2",
+      "item": [
+        "Shift M1"
+      ],
+      "badge": "Keranjang, 2 item"
+    }
+  },
+  {
+    "ac": "AC-26",
+    "vp": "desktop 1440×900",
+    "name": "total & ongkir benar (subtotal < Rp 5 juta)",
+    "pass": true,
+    "detail": {
+      "subtotal": 1300000,
+      "shipping": true,
+      "total": 1350000,
+      "freeText": false
+    }
+  },
+  {
+    "ac": "AC-24",
+    "vp": "desktop 1440×900",
+    "name": "ubah kuantitas di keranjang (+ / −)",
+    "pass": true,
+    "detail": {
+      "qtyPlus": {
+        "text": "3",
+        "totalPlus": {
+          "subtotal": 1950000,
+          "total": 2000000
+        },
+        "badge": "Keranjang, 3 item"
+      },
+      "qtyMinus": {
+        "text": "2",
+        "totalMinus": {
+          "subtotal": 1300000,
+          "total": 1350000
+        },
+        "badge": "Keranjang, 2 item"
+      }
+    }
+  },
+  {
+    "ac": "AC-26",
+    "vp": "desktop 1440×900",
+    "name": "ongkir gratis >= Rp 5 juta & total multi-item",
+    "pass": true,
+    "detail": {
+      "total2": {
+        "subtotal": 19800000,
+        "free": true,
+        "total": 19800000
+      },
+      "badge": "Keranjang, 3 item",
+      "items": [
+        "Shift M1",
+        "Aero R7"
+      ]
+    }
+  },
+  {
+    "ac": "AC-27",
+    "vp": "desktop 1440×900",
+    "name": "keranjang bertahan setelah reload",
+    "pass": true,
+    "detail": {
+      "path": "/cart",
+      "h1": "Keranjang",
+      "items": [
+        "Shift M1",
+        "Aero R7"
+      ],
+      "badge": "Keranjang, 3 item"
+    }
+  },
+  {
+    "ac": "AC-25",
+    "vp": "desktop 1440×900",
+    "name": "hapus item dari keranjang",
+    "pass": true,
+    "detail": {
+      "beforeRemove": {
+        "items": [
+          "Shift M1",
+          "Aero R7",
+          "Valley 11-34"
+        ],
+        "badge": "Keranjang, 4 item"
+      },
+      "afterRemove": {
+        "items": [
+          "Shift M1",
+          "Aero R7"
+        ],
+        "badge": "Keranjang, 3 item"
+      }
+    }
+  },
+  {
+    "ac": "AC-28",
+    "vp": "desktop 1440×900",
+    "name": "checkout tamu diarahkan ke login",
+    "pass": true,
+    "detail": {
+      "guardPath": "/login",
+      "guardState": {
+        "h1": "Masuk",
+        "path": "/login"
+      }
+    }
+  },
+  {
+    "ac": "AC-28",
+    "vp": "desktop 1440×900",
+    "name": "ringkasan checkout benar & data user terisi",
+    "pass": true,
+    "detail": {
+      "path": "/checkout",
+      "h1": "Data pembeli",
+      "sumOk": true,
+      "name": "[NAMA-DISAMARKAN]",
+      "email": "[EMAIL-DISAMARKAN]"
+    }
+  },
+  {
+    "ac": "AC-31",
+    "vp": "desktop 1440×900",
+    "name": "registrasi valid langsung login & kembali ke checkout",
+    "pass": true,
+    "detail": {
+      "session": "{\"id\":\"462bd278-1f1b-4b2b-bba4-32669d2a03f8\",\"name\":\"[NAMA-DISAMARKAN]\",\"email\":\"[EMAIL-DISAMARKAN]\"}",
+      "users": 1,
+      "userVisible": {
+        "text": "[NAMA-DISAMARKAN]",
+        "visible": true
+      },
+      "logoutVisible": true
+    }
+  },
+  {
+    "ac": "AC-32",
+    "vp": "desktop 1440×900",
+    "name": "status login tampil di header",
+    "pass": true,
+    "detail": {
+      "name": {
+        "text": "[NAMA-DISAMARKAN]",
+        "visible": true
+      },
+      "logoutVisible": true
+    }
+  },
+  {
+    "ac": "AC-28",
+    "vp": "desktop 1440×900",
+    "name": "validasi form checkout menahan submit kosong",
+    "pass": true,
+    "detail": {
+      "path": "/checkout",
+      "errors": [
+        [
+          "phone-error",
+          "Nomor telepon wajib diisi."
+        ],
+        [
+          "address-error",
+          "Alamat wajib diisi."
+        ],
+        [
+          "city-error",
+          "Kota wajib diisi."
+        ],
+        [
+          "postalCode-error",
+          "Kode pos wajib diisi."
+        ]
+      ],
+      "invalid": [
+        "phone",
+        "address",
+        "city",
+        "postalCode"
+      ]
+    }
+  },
+  {
+    "ac": "AC-29",
+    "vp": "desktop 1440×900",
+    "name": "halaman sukses simulasi & pesanan tersimpan",
+    "pass": false,
+    "detail": {
+      "path": "/order-success",
+      "h1": "Data pembeli",
+      "orderId": "BV-20261229-J4SYP5",
+      "idOk": true,
+      "badge": "Keranjang, 0 item",
+      "cart": "[]",
+      "paymentChecked": "cod",
+      "total": 19800000,
+      "items": [
+        {
+          "productId": "front_derailleur-2",
+          "name": "Shift M1",
+          "price": 650000,
+          "qty": 2
+        },
+        {
+          "productId": "frame-1",
+          "name": "Aero R7",
+          "price": 18500000,
+          "qty": 1
+        }
+      ]
+    }
+  },
+  {
+    "ac": "AC-29",
+    "vp": "desktop 1440×900",
+    "name": "halaman sukses bertahan setelah reload",
+    "pass": true,
+    "detail": {
+      "path": "/order-success",
+      "h1": "Terima kasih, [NAMA-DISAMARKAN]!",
+      "hasId": true
+    }
+  },
+  {
+    "ac": "AC-33",
+    "vp": "desktop 1440×900",
+    "name": "logout menghapus sesi & status login",
+    "pass": true,
+    "detail": {
+      "session": null,
+      "loginLink": true,
+      "daftarLink": true,
+      "logoutBtn": false
+    }
+  },
+  {
+    "ac": "AC-33",
+    "vp": "desktop 1440×900",
+    "name": "setelah logout checkout kembali terkunci",
+    "pass": true,
+    "detail": {
+      "path": "/login",
+      "h1": "Masuk"
+    }
+  },
+  {
+    "ac": "AC-30",
+    "vp": "desktop 1440×900",
+    "name": "validasi login kosong/format/salah kredensial",
+    "pass": true,
+    "detail": {
+      "loginEmpty": {
+        "errors": [
+          [
+            "email-error",
+            "Email wajib diisi."
+          ],
+          [
+            "password-error",
+            "Kata sandi wajib diisi."
+          ]
+        ],
+        "path": "/login"
+      },
+      "loginBadFormat": {
+        "errors": [
+          [
+            "email-error",
+            "Format email tidak valid."
+          ]
+        ],
+        "path": "/login"
+      },
+      "loginWrong": {
+        "alert": "Email atau kata sandi salah.",
+        "path": "/login"
+      }
+    }
+  },
+  {
+    "ac": "AC-30",
+    "vp": "desktop 1440×900",
+    "name": "login dengan kredensial benar berhasil",
+    "pass": true,
+    "detail": {
+      "path": "/",
+      "session": "{\"id\":\"462bd278-1f1b-4b2b-bba4-32669d2a03f8\",\"name\":\"[NAMA-DISAMARKAN]\",\"email\":\"[EMAIL-DISAMARKAN]\"}",
+      "logout": true,
+      "userText": "[NAMA-DISAMARKAN]",
+      "userVisible": true
+    }
+  },
+  {
+    "ac": "AC-32",
+    "vp": "desktop 1440×900",
+    "name": "status login setelah login ulang",
+    "pass": true,
+    "detail": {
+      "userText": "[NAMA-DISAMARKAN]",
+      "userVisible": true,
+      "logout": true
+    }
+  },
+  {
+    "ac": "AC-31",
+    "vp": "desktop 1440×900",
+    "name": "validasi registrasi kosong/tidak valid/email duplikat",
+    "pass": true,
+    "detail": {
+      "regEmpty": {
+        "errors": [
+          [
+            "name-error",
+            "Nama wajib diisi."
+          ],
+          [
+            "email-error",
+            "Email wajib diisi."
+          ],
+          [
+            "password-error",
+            "Kata sandi wajib diisi."
+          ],
+          [
+            "confirm-error",
+            "Konfirmasi kata sandi wajib diisi."
+          ]
+        ],
+        "path": "/register"
+      },
+      "regInvalid": {
+        "errors": [
+          [
+            "name-error",
+            "Nama minimal 2 karakter."
+          ],
+          [
+            "email-error",
+            "Format email tidak valid."
+          ],
+          [
+            "password-error",
+            "Kata sandi minimal 8 karakter."
+          ],
+          [
+            "confirm-error",
+            "Konfirmasi kata sandi tidak cocok."
+          ]
+        ],
+        "path": "/register"
+      },
+      "regDup": {
+        "errors": [
+          [
+            "email-error",
+            "Email sudah terdaftar. Silakan masuk."
+          ]
+        ],
+        "path": "/register"
+      }
+    }
+  },
+  {
+    "ac": "AC-31",
+    "vp": "desktop 1440×900",
+    "name": "registrasi valid menyimpan akun & login otomatis",
+    "pass": true,
+    "detail": {
+      "path": "/",
+      "session": "{\"id\":\"72dc6978-8c1c-481d-9277-d0ff0eede5ba\",\"name\":\"[NAMA2-DISAMARKAN]\",\"email\":\"[EMAIL-DISAMARKAN]\"}",
+      "users": [
+        {
+          "name": "[NAMA-DISAMARKAN]",
+          "email": "[EMAIL-DISAMARKAN]"
+        },
+        {
+          "name": "[NAMA2-DISAMARKAN]",
+          "email": "[EMAIL-DISAMARKAN]"
+        }
+      ],
+      "logout": true
+    }
+  },
+  {
+    "ac": "AC-35",
+    "vp": "desktop 1440×900",
+    "name": "semua route utama & redirect/guard berfungsi",
+    "pass": true,
+    "detail": {
+      "/": {
+        "path": "/",
+        "h1": "BIKE BETTER.",
+        "title": "BIKEVERSE — Bike Better"
+      },
+      "/explore": {
+        "path": "/",
+        "hash": "#explore",
+        "open": true,
+        "progress": "0.39"
+      },
+      "/marketplace": {
+        "path": "/marketplace",
+        "h1": "Spare part road bike"
+      },
+      "/product/:id": {
+        "path": "/product/frame-1",
+        "h1": "Aero R7"
+      },
+      "/cart": {
+        "path": "/cart",
+        "h1": "Keranjang masih kosong"
+      },
+      "/login": {
+        "path": "/login",
+        "h1": "Masuk"
+      },
+      "/register": {
+        "path": "/register",
+        "h1": "Daftar"
+      },
+      "/checkout (tamu)": {
+        "path": "/login",
+        "h1": "Masuk"
+      },
+      "/order-success (tanpa pesanan)": {
+        "path": "/",
+        "h1": "BIKE BETTER."
+      },
+      "* (404)": {
+        "path": "/route-tidak-ada",
+        "h1": "Halaman tidak ditemukan",
+        "hasHome": true
+      }
+    }
+  },
+  {
+    "ac": "AC-35",
+    "vp": "desktop 1440×900",
+    "name": "route /explore dialihkan ke /#explore",
+    "pass": true,
+    "detail": {
+      "path": "/",
+      "hash": "#explore",
+      "open": true,
+      "progress": "0.39"
+    }
+  },
+  {
+    "ac": "AC-36",
+    "vp": "desktop 1440×900",
+    "name": "tidak ada overflow horizontal (home)",
+    "pass": true,
+    "detail": {
+      "overflowX": 0,
+      "innerWidth": 1440,
+      "scrollWidth": 1440
+    }
+  },
+  {
+    "ac": "AC-36",
+    "vp": "desktop 1440×900",
+    "name": "tidak ada overflow horizontal (marketplace)",
+    "pass": true,
+    "detail": {
+      "overflowX": 0,
+      "innerWidth": 1440,
+      "scrollWidth": 1440
+    }
+  },
+  {
+    "ac": "AC-36",
+    "vp": "desktop 1440×900",
+    "name": "tidak ada overflow horizontal (detail)",
+    "pass": true,
+    "detail": {
+      "overflowX": 0,
+      "innerWidth": 1440,
+      "scrollWidth": 1440
+    }
+  },
+  {
+    "ac": "AC-36",
+    "vp": "desktop 1440×900",
+    "name": "tidak ada overflow horizontal (login)",
+    "pass": true,
+    "detail": {
+      "overflowX": 0,
+      "innerWidth": 1440,
+      "scrollWidth": 1440
+    }
+  },
+  {
+    "ac": "AC-36",
+    "vp": "desktop 1440×900",
+    "name": "tidak ada overflow horizontal (register)",
+    "pass": true,
+    "detail": {
+      "overflowX": 0,
+      "innerWidth": 1440,
+      "scrollWidth": 1440
+    }
+  },
+  {
+    "ac": "AC-36",
+    "vp": "desktop 1440×900",
+    "name": "tidak ada overflow horizontal (cart)",
+    "pass": true,
+    "detail": {
+      "overflowX": 0,
+      "innerWidth": 1440,
+      "scrollWidth": 1440
+    }
+  },
+  {
+    "ac": "AC-36",
+    "vp": "desktop 1440×900",
+    "name": "tidak ada overflow horizontal (404)",
+    "pass": true,
+    "detail": {
+      "overflowX": 0,
+      "innerWidth": 1440,
+      "scrollWidth": 1440
+    }
+  },
+  {
+    "ac": "AC-37",
+    "vp": "desktop 1440×900",
+    "name": "kontrol utama memiliki nama aksesibel & bukan inert",
+    "pass": true,
+    "detail": {
+      "controlsTotal": 176,
+      "badName": [],
+      "pagesAudited": [
+        "marketplace",
+        "checkout",
+        "order-success",
+        "home",
+        "marketplace",
+        "detail",
+        "login",
+        "register",
+        "cart",
+        "404"
+      ]
+    }
+  },
+  {
+    "ac": "AC-37",
+    "vp": "desktop 1440×900",
+    "name": "tautan utama di beranda aktif & punya tujuan",
+    "pass": true,
+    "detail": [
+      {
+        "sel": "header a[href=\"/login\"]",
+        "ok": true,
+        "text": "Masuk",
+        "href": "/login"
+      },
+      {
+        "sel": "header a[href=\"/register\"]",
+        "ok": true,
+        "text": "Daftar",
+        "href": "/register"
+      },
+      {
+        "sel": "header a[href=\"/marketplace\"]",
+        "ok": true,
+        "text": "Marketplace",
+        "href": "/marketplace"
+      },
+      {
+        "sel": "main a[href=\"/#explore\"]",
+        "ok": true,
+        "text": "Jelajahi sepeda",
+        "href": "/#explore"
+      },
+      {
+        "sel": "main a[href=\"/marketplace\"]",
+        "ok": true,
+        "text": "Lihat marketplace",
+        "href": "/marketplace"
+      }
+    ]
+  },
+  {
+    "ac": "AC-34",
+    "vp": "desktop 1440×900",
+    "name": "tidak ada error JavaScript pada seluruh alur utama",
+    "pass": true,
+    "detail": []
+  },
+  {
+    "ac": "AC-34",
+    "vp": "desktop 1440×900",
+    "name": "tidak ada respons HTTP buruk pada seluruh alur utama",
+    "pass": true,
+    "detail": []
+  },
+  {
+    "ac": "AC-36",
+    "vp": "desktop 1440×900",
+    "name": "audit layout seluruh halaman",
+    "pass": true,
+    "detail": [
+      {
+        "label": "marketplace",
+        "overflowX": 0,
+        "controls": 37
+      },
+      {
+        "label": "checkout",
+        "overflowX": 0,
+        "controls": 18
+      },
+      {
+        "label": "order-success",
+        "overflowX": 0,
+        "controls": 9
+      },
+      {
+        "label": "home",
+        "overflowX": 0,
+        "controls": 13
+      },
+      {
+        "label": "marketplace",
+        "overflowX": 0,
+        "controls": 37
+      },
+      {
+        "label": "detail",
+        "overflowX": 0,
+        "controls": 18
+      },
+      {
+        "label": "login",
+        "overflowX": 0,
+        "controls": 12
+      },
+      {
+        "label": "register",
+        "overflowX": 0,
+        "controls": 14
+      },
+      {
+        "label": "cart",
+        "overflowX": 0,
+        "controls": 9
+      },
+      {
+        "label": "404",
+        "overflowX": 0,
+        "controls": 9
+      }
+    ]
+  }
+]

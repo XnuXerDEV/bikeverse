@@ -1,0 +1,196 @@
+[
+  {
+    "ac": "AC-15",
+    "vp": "desktop 1440×900",
+    "name": "fallback 3D saat WebGL dimatikan di browser (desktop-webgl-off)",
+    "pass": true,
+    "detail": {
+      "title": "BIKEVERSE — Bike Better",
+      "h1": "BIKE BETTER.",
+      "canvasCount": 0,
+      "fallbackText": true,
+      "fallbackAlt": "Road bike aero karbon tampak samping",
+      "fallbackLoaded": true,
+      "imgRect": {
+        "w": 441,
+        "h": 320,
+        "top": 341,
+        "left": 500,
+        "inViewport": true
+      },
+      "loadingStuck": false,
+      "navs": [
+        {
+          "text": "Beranda",
+          "href": "/",
+          "visible": true,
+          "hit": true
+        },
+        {
+          "text": "Marketplace",
+          "href": "/marketplace",
+          "visible": true,
+          "hit": true
+        },
+        {
+          "text": "Explore",
+          "href": "/#explore",
+          "visible": true,
+          "hit": true
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "nonFaviconErrors": [],
+      "file": "[PATH-DISAMARKAN] 3/Rekayasa Perangkat Lunak/bikeverse/docs/bukti-uji/15-fallback-webgl-desktop-webgl-off.png"
+    }
+  },
+  {
+    "ac": "AC-38",
+    "vp": "desktop 1440×900",
+    "name": "fallback dapat digunakan: gambar & navigasi utama aktif (desktop-webgl-off)",
+    "pass": true,
+    "detail": {
+      "imgRect": {
+        "w": 441,
+        "h": 320,
+        "top": 341,
+        "left": 500,
+        "inViewport": true
+      },
+      "navs": [
+        {
+          "text": "Beranda",
+          "href": "/",
+          "visible": true,
+          "hit": true
+        },
+        {
+          "text": "Marketplace",
+          "href": "/marketplace",
+          "visible": true,
+          "hit": true
+        },
+        {
+          "text": "Explore",
+          "href": "/#explore",
+          "visible": true,
+          "hit": true
+        }
+      ]
+    }
+  },
+  {
+    "ac": "AC-38",
+    "vp": "desktop 1440×900",
+    "name": "fallback: scroll ke explore & navigasi ke marketplace tetap berfungsi (desktop-webgl-off)",
+    "pass": true,
+    "detail": {
+      "ex": {
+        "open": true,
+        "title": "PILIH KOMPONEN.",
+        "srButtons": 10,
+        "fallbackText": true
+      },
+      "navOk": true,
+      "path": "/marketplace"
+    }
+  },
+  {
+    "ac": "AC-15",
+    "vp": "mobile sentuh 390×844",
+    "name": "fallback 3D saat WebGL dimatikan di browser (mobile-webgl-off)",
+    "pass": true,
+    "detail": {
+      "title": "BIKEVERSE — Bike Better",
+      "h1": "BIKE BETTER.",
+      "canvasCount": 0,
+      "fallbackText": true,
+      "fallbackAlt": "Road bike aero karbon tampak samping",
+      "fallbackLoaded": true,
+      "imgRect": {
+        "w": 342,
+        "h": 248,
+        "top": 385,
+        "left": 24,
+        "inViewport": true
+      },
+      "loadingStuck": false,
+      "navs": [
+        {
+          "text": "Beranda",
+          "href": "/",
+          "visible": true,
+          "hit": true
+        },
+        {
+          "text": "Marketplace",
+          "href": "/marketplace",
+          "visible": true,
+          "hit": true
+        },
+        {
+          "text": "Explore",
+          "href": "/#explore",
+          "visible": true,
+          "hit": true
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "nonFaviconErrors": [],
+      "file": "[PATH-DISAMARKAN] 3/Rekayasa Perangkat Lunak/bikeverse/docs/bukti-uji/15-fallback-webgl-mobile-webgl-off.png"
+    }
+  },
+  {
+    "ac": "AC-38",
+    "vp": "mobile sentuh 390×844",
+    "name": "fallback dapat digunakan: gambar & navigasi utama aktif (mobile-webgl-off)",
+    "pass": true,
+    "detail": {
+      "imgRect": {
+        "w": 342,
+        "h": 248,
+        "top": 385,
+        "left": 24,
+        "inViewport": true
+      },
+      "navs": [
+        {
+          "text": "Beranda",
+          "href": "/",
+          "visible": true,
+          "hit": true
+        },
+        {
+          "text": "Marketplace",
+          "href": "/marketplace",
+          "visible": true,
+          "hit": true
+        },
+        {
+          "text": "Explore",
+          "href": "/#explore",
+          "visible": true,
+          "hit": true
+        }
+      ]
+    }
+  },
+  {
+    "ac": "AC-38",
+    "vp": "mobile sentuh 390×844",
+    "name": "fallback: scroll ke explore & navigasi ke marketplace tetap berfungsi (mobile-webgl-off)",
+    "pass": true,
+    "detail": {
+      "ex": {
+        "open": true,
+        "title": "PILIH KOMPONEN.",
+        "srButtons": 10,
+        "fallbackText": true
+      },
+      "navOk": true,
+      "path": "/marketplace"
+    }
+  }
+]
