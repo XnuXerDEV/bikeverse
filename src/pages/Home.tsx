@@ -6,25 +6,11 @@ import { bicycleParts } from '../data/bicycle-parts';
 import { products } from '../data/products';
 import CatalogPanel, { type Side } from '../components/CatalogPanel';
 import ProductCard from '../components/ui/ProductCard';
-import { exploreProgress, landingPhase } from '../features/landing/sequence';
+import { exploreProgress, landingPhase, LANDING } from '../features/landing/sequence';
 import { useTitle } from '../hooks/useTitle';
 
 gsap.registerPlugin(ScrollTrigger);
 const ExploreCanvas = lazy(() => import('../features/bicycle-3d/ExploreCanvas'));
-
-/** Di perangkat mouse, scroll vertikal menggeser kartu produk; di layar sentuh, kartu diusap dengan jari. */
-const CARD_QUERY = '(min-width: 1024px) and (hover: hover) and (pointer: fine)';
-
-function useScrollDrivenCards() {
-  const [on, setOn] = useState(() => window.matchMedia(CARD_QUERY).matches);
-  useEffect(() => {
-    const mq = window.matchMedia(CARD_QUERY);
-    const update = () => setOn(mq.matches);
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, []);
-  return on;
-}
 
 export default function Home() {
   useTitle('BIKEVERSE — Bike Better');
@@ -39,7 +25,9 @@ export default function Home() {
   const market = useRef<HTMLDivElement>(null);
   const row = useRef<HTMLDivElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
-  const scrollCards = useScrollDrivenCards();
+  // Semua perangkat: scroll vertikal menggeser kartu (termasuk ponsel).
+  const scrollCards = true;
+  const swipe = useRef<number | null>(null);
   const { hash, key } = useLocation();
 
   useLayoutEffect(() => {
@@ -91,7 +79,7 @@ export default function Home() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const target = hash === '#explore';
     const top = target
-      ? el.offsetTop + (el.offsetHeight - window.innerHeight) * exploreProgress(window.matchMedia(CARD_QUERY).matches)
+      ? el.offsetTop + (el.offsetHeight - window.innerHeight) * exploreProgress()
       : 0;
     window.scrollTo({ top, behavior: target && !reduced ? 'smooth' : 'auto' });
   }, [hash, key]);
@@ -122,10 +110,19 @@ export default function Home() {
     setSide(clientX < window.innerWidth / 2 ? 'right' : 'left');
     setSelected(id);
   };
+  // Usapan menyamping diubah menjadi scroll halaman, sehingga posisi kartu tetap satu sumber.
+  const drag = (e: React.PointerEvent) => {
+    if (swipe.current === null || !track.current || !row.current || !viewport.current) return;
+    const shift = row.current.scrollWidth - viewport.current.clientWidth;
+    if (shift <= 0) return;
+    const range = (track.current.offsetHeight - window.innerHeight) * (1 - LANDING.transitionEnd);
+    window.scrollBy(0, ((swipe.current - e.clientX) * range) / shift);
+    swipe.current = e.clientX;
+  };
   const headingOpen = exploring && !selected;
 
   return (
-    <section ref={track} style={{ height: scrollCards ? '900vh' : '560vh' }}>
+    <section ref={track} style={{ height: '900vh' }}>
       <div className="sticky top-0 h-dvh overflow-hidden">
         <div className="stage absolute inset-0">
           <Suspense fallback={<p role="status" className="grid h-full place-items-center text-mute">Memuat model 3D…</p>}>
@@ -212,23 +209,22 @@ export default function Home() {
               <Link to="/marketplace" className="btn-primary shrink-0">Lihat semua</Link>
             </div>
 
-            <div ref={viewport} className="relative mt-4 min-h-0 flex-1 overflow-hidden md:mt-6">
+            <div
+              ref={viewport}
+              onPointerDown={(e) => { if (e.pointerType !== 'mouse') swipe.current = e.clientX; }}
+              onPointerMove={drag}
+              onPointerUp={() => { swipe.current = null; }}
+              onPointerCancel={() => { swipe.current = null; }}
+              className="relative mt-4 min-h-0 flex-1 touch-pan-y overflow-hidden md:mt-6"
+            >
               <div
                 ref={row}
-                className={
-                  scrollCards
-                    ? 'flex h-full w-max items-center gap-3 will-change-transform md:gap-4'
-                    : 'flex h-full items-center gap-3 overflow-x-auto pb-2 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:gap-4'
-                }
+                className="flex h-full w-max items-center gap-3 will-change-transform md:gap-4"
               >
                 {products.map((p) => (
                   <div
                     key={p.id}
-                    className={
-                      scrollCards
-                        ? 'w-[260px] shrink-0 xl:w-[280px]'
-                        : 'w-[min(62vw,240px,30dvh)] shrink-0 snap-start'
-                    }
+                    className="w-[min(62vw,260px,30dvh)] shrink-0 lg:w-[260px] xl:w-[280px]"
                   >
                     <ProductCard product={p} />
                   </div>
@@ -237,9 +233,7 @@ export default function Home() {
             </div>
 
             <p className="mt-2 shrink-0 text-xs text-mute md:text-sm">
-              {scrollCards
-                ? 'Gulir untuk menggeser kartu produk ke samping →'
-                : 'Geser kartu produk dengan jari untuk melihat semuanya →'}
+              Gulir atau usap untuk menggeser kartu produk ke samping →
             </p>
           </div>
         </section>

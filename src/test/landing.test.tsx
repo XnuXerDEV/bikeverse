@@ -41,27 +41,9 @@ describe('landing page: transisi explore ke marketplace', () => {
     expect(productLinks.at(-1)).toHaveAttribute('href', `/product/${products.at(-1)!.id}`);
   });
 
-  it('di layar sentuh memakai baris kartu yang bisa diusap dan track lebih pendek', () => {
+  it('semua perangkat menggeser kartu lewat scroll, termasuk layar sentuh', () => {
     const { container } = renderHome();
-    const section = container.querySelector('section')!;
-    expect(section.style.height).toBe('560vh');
-    expect(screen.getByText(/Geser kartu produk dengan jari/)).toBeInTheDocument();
-  });
-
-  it('di perangkat mouse kartu digeser oleh scroll vertikal', () => {
-    vi.stubGlobal('matchMedia', (query: string) => ({
-      matches: query.includes('hover: hover'),
-      media: query,
-      onchange: null,
-      addEventListener: () => {},
-      removeEventListener: () => {},
-      addListener: () => {},
-      removeListener: () => {},
-      dispatchEvent: () => false,
-    }));
-    const { container } = renderHome();
-    const section = container.querySelector('section')!;
-    expect(section.style.height).toBe('900vh');
-    expect(screen.getByText(/Gulir untuk menggeser kartu produk/)).toBeInTheDocument();
+    expect(container.querySelector('section')!.style.height).toBe('900vh');
+    expect(screen.getByText(/Gulir atau usap untuk menggeser/)).toBeInTheDocument();
   });
 });

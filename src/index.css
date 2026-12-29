@@ -12,7 +12,8 @@
 body { @apply bg-asphalt text-chalk font-sans antialiased; }
 :focus-visible { outline: 2px solid var(--color-lime); outline-offset: 3px; }
 .stage { background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px), radial-gradient(ellipse at 50% 55%, #343d49, transparent 70%); background-size: 48px 48px, 48px 48px, 100% 100%; }
-.stage canvas { touch-action: pan-y !important; }
+/* OrbitControls memasang touch-action: none di pembungkus canvas, jadi semua turunan harus ditimpa. */
+.stage, .stage * { touch-action: pan-y !important; }
 .wide { font-stretch: 115%; }
 @utility btn { @apply inline-flex min-h-11 items-center justify-center px-5 font-semibold transition-colors; }
 @utility btn-sm { @apply inline-flex min-h-11 items-center justify-center px-3 text-sm font-semibold transition-colors; }
